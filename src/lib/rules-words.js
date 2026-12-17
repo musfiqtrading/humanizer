@@ -1,0 +1,301 @@
+// Single-word / stem replacements (applied after multi-word phrases)
+export const WORD_RULES = [
+  {
+    pattern: /\butiliz(e|es|ed|ing)\b/gi,
+    stems: {
+      standard: ['use', 'rely on', 'apply'],
+      conversational: ['use', 'tap into', 'work with'],
+      academic: ['use', 'employ', 'apply'],
+      professional: ['use', 'apply', 'adopt'],
+      creative: ['use', 'lean on', 'put to work'],
+    },
+    conjugate: true,
+    label: 'Utilize -> use',
+  },
+  {
+    pattern: /\bleverag(e|es|ed|ing)\b/gi,
+    stems: {
+      standard: ['use', 'build on', 'draw on'],
+      conversational: ['use', 'put to work', 'make the most of'],
+      academic: ['apply', 'draw upon', 'employ'],
+      professional: ['apply', 'build on', 'put to use'],
+      creative: ['tap into', 'channel', 'draw on'],
+    },
+    conjugate: true,
+    label: 'Leverage -> use/apply',
+  },
+  {
+    pattern: /\bfoster(s|ed|ing)?\b/gi,
+    stems: {
+      standard: ['encourage', 'build', 'support'],
+      conversational: ['build', 'spark', 'encourage'],
+      academic: ['cultivate', 'encourage', 'support'],
+      professional: ['build', 'encourage', 'support'],
+      creative: ['spark', 'nurture', 'feed'],
+    },
+    conjugateRegular: true,
+    label: 'Foster -> build/encourage',
+  },
+  {
+    pattern: /\bunderscor(e|es|ed|ing)\b/gi,
+    stems: {
+      standard: ['highlight', 'show', 'stress'],
+      conversational: ['show', 'point out', 'stress'],
+      academic: ['highlight', 'emphasize', 'demonstrate'],
+      professional: ['highlight', 'emphasize', 'reinforce'],
+      creative: ['spotlight', 'sharpen', 'bring out'],
+    },
+    conjugate: true,
+    label: 'Underscore -> highlight',
+  },
+  {
+    pattern: /\bfacilitat(e|es|ed|ing)\b/gi,
+    stems: {
+      standard: ['support', 'speed up', 'make easier'],
+      conversational: ['make easier', 'help', 'speed up'],
+      academic: ['enable', 'support', 'aid'],
+      professional: ['enable', 'support', 'speed up'],
+      creative: ['open the door for', 'smooth out', 'help'],
+    },
+    conjugate: true,
+    label: 'Facilitate -> support/help',
+  },
+  {
+    pattern: /\bempower(s|ed|ing)?\b/gi,
+    stems: {
+      standard: ['equip', 'enable', 'support'],
+      conversational: ['back up', 'equip', 'support'],
+      academic: ['enable', 'equip', 'prepare'],
+      professional: ['equip', 'enable', 'support'],
+      creative: ['free up', 'equip', 'fuel'],
+    },
+    conjugateRegular: true,
+    label: 'Empower -> equip/help',
+  },
+  {
+    pattern: /\bstreamlin(e|es|ed|ing)\b/gi,
+    stems: {
+      standard: ['simplify', 'trim', 'speed up'],
+      conversational: ['clean up', 'simplify', 'speed up'],
+      academic: ['simplify', 'refine', 'consolidate'],
+      professional: ['simplify', 'tighten', 'speed up'],
+      creative: ['pare down', 'smooth out', 'untangle'],
+    },
+    conjugate: true,
+    label: 'Streamline -> simplify',
+  },
+  {
+    pattern: /\belevat(e|es|ed|ing)\b/gi,
+    stems: {
+      standard: ['improve', 'raise', 'sharpen'],
+      conversational: ['improve', 'sharpen', 'upgrade'],
+      academic: ['strengthen', 'advance', 'refine'],
+      professional: ['improve', 'strengthen', 'sharpen'],
+      creative: ['sharpen', 'lift', 'refine'],
+    },
+    conjugate: true,
+    label: 'Elevate -> improve',
+  },
+  {
+    pattern: /\bcomprehensive\b/gi,
+    variants: {
+      standard: ['thorough', 'practical', 'well-rounded'],
+      conversational: ['practical', 'all-in-one', 'well-rounded'],
+      academic: ['thorough', 'detailed', 'broad'],
+      professional: ['thorough', 'practical', 'balanced'],
+      creative: ['wide-ranging', 'full', 'grounded'],
+    },
+    label: 'Comprehensive -> thorough',
+  },
+  {
+    pattern: /\bholistic\b/gi,
+    variants: {
+      standard: ['connected', 'broad', 'full'],
+      conversational: ['connected', 'whole-picture', 'practical'],
+      academic: ['integrated', 'broad', 'systemic'],
+      professional: ['integrated', 'end-to-end', 'connected'],
+      creative: ['whole', 'connected', 'wide-angle'],
+    },
+    label: 'Holistic -> integrated/connected',
+  },
+  {
+    pattern: /\brobust\b/gi,
+    variants: {
+      standard: ['reliable', 'solid', 'strong'],
+      conversational: ['solid', 'dependable', 'strong'],
+      academic: ['reliable', 'rigorous', 'sound'],
+      professional: ['reliable', 'durable', 'solid'],
+      creative: ['sturdy', 'dependable', 'resilient'],
+    },
+    label: 'Robust -> reliable/solid',
+  },
+  {
+    pattern: /\bseamlessly\b/gi,
+    variants: {
+      standard: ['smoothly', 'cleanly', 'naturally'],
+      conversational: ['smoothly', 'easily', 'without friction'],
+      academic: ['smoothly', 'coherently', 'cleanly'],
+      professional: ['smoothly', 'cleanly', 'with little friction'],
+      creative: ['quietly', 'smoothly', 'naturally'],
+    },
+    label: 'Seamlessly -> smoothly',
+  },
+  {
+    pattern: /\bseamless\b/gi,
+    variants: {
+      standard: ['smooth', 'easy', 'fluid'],
+      conversational: ['smooth', 'easy', 'natural'],
+      academic: ['coherent', 'smooth', 'integrated'],
+      professional: ['smooth', 'consistent', 'clean'],
+      creative: ['fluid', 'smooth', 'quiet'],
+    },
+    label: 'Seamless -> smooth',
+  },
+  {
+    pattern: /\beffortlessly\b/gi,
+    variants: {
+      standard: ['easily', 'smoothly', 'cleanly'],
+      conversational: ['easily', 'smoothly', 'cleanly'],
+      academic: ['readily', 'smoothly', 'efficiently'],
+      professional: ['efficiently', 'cleanly', 'smoothly'],
+      creative: ['lightly', 'easily', 'smoothly'],
+    },
+    label: 'Effortlessly -> easily',
+  },
+  {
+    pattern: /\bparamount\b/gi,
+    variants: {
+      standard: ['essential', 'vital', 'critical'],
+      conversational: ['essential', 'crucial', 'a top priority'],
+      academic: ['central', 'essential', 'critical'],
+      professional: ['essential', 'critical', 'a priority'],
+      creative: ['essential', 'vital', 'non-negotiable'],
+    },
+    label: 'Paramount -> essential',
+  },
+  {
+    pattern: /\bpivotal\b/gi,
+    variants: {
+      standard: ['key', 'central', 'decisive'],
+      conversational: ['key', 'big', 'central'],
+      academic: ['central', 'decisive', 'critical'],
+      professional: ['key', 'critical', 'central'],
+      creative: ['decisive', 'defining', 'central'],
+    },
+    label: 'Pivotal -> central/key',
+  },
+  {
+    pattern: /\bgroundbreaking\b/gi,
+    variants: {
+      standard: ['original', 'new', 'fresh'],
+      conversational: ['fresh', 'new', 'practical'],
+      academic: ['novel', 'original', 'distinctive'],
+      professional: ['new', 'practical', 'modern'],
+      creative: ['fresh', 'unconventional', 'new'],
+    },
+    label: 'Groundbreaking -> original/fresh',
+  },
+  {
+    pattern: /\btransformative\b/gi,
+    variants: {
+      standard: ['lasting', 'practical', 'far-reaching'],
+      conversational: ['real', 'lasting', 'meaningful'],
+      academic: ['consequential', 'substantive', 'significant'],
+      professional: ['high-impact', 'measurable', 'lasting'],
+      creative: ['lasting', 'deep', 'far-reaching'],
+    },
+    label: 'Transformative -> lasting/real',
+  },
+  {
+    pattern: /\bunprecedented\b/gi,
+    variants: {
+      standard: ['rare', 'new', 'unusual'],
+      conversational: ['huge', 'real', 'rare'],
+      academic: ['rare', 'distinctive', 'notable'],
+      professional: ['new', 'measurable', 'major'],
+      creative: ['rare', 'uncommon', 'vivid'],
+    },
+    label: 'Unprecedented -> rare/new',
+  },
+  {
+    pattern: /\becosystem\b/gi,
+    variants: {
+      standard: ['setup', 'workflow', 'network'],
+      conversational: ['setup', 'toolkit', 'stack'],
+      academic: ['framework', 'system', 'environment'],
+      professional: ['stack', 'environment', 'platform'],
+      creative: ['world', 'network', 'setup'],
+    },
+    label: 'Ecosystem -> setup/network',
+  },
+  {
+    pattern: /\btapestry\b/gi,
+    variants: {
+      standard: ['mix', 'blend', 'pattern'],
+      conversational: ['mix', 'blend', 'patchwork'],
+      academic: ['fabric', 'composite', 'network'],
+      professional: ['mix', 'combination', 'network'],
+      creative: ['weave', 'mosaic', 'blend'],
+    },
+    label: 'Tapestry -> mix/weave',
+  },
+];
+
+// Mechanical sentence-opening transitions
+export const TRANSITION_RULES = [
+  {
+    pattern: /(^|[.!?]\s+|\n+)Furthermore,\s+/g,
+    variants: {
+      standard: ['Beyond that, ', 'Also, ', 'On top of that, '],
+      conversational: ['Plus, ', 'On top of that, ', 'And '],
+      academic: ['Beyond this, ', 'In addition, ', 'Second, '],
+      professional: ['Beyond that, ', 'Next, ', 'Also, '],
+      creative: ['Better yet, ', 'On top of that, ', 'And '],
+    },
+    label: 'Furthermore transition',
+  },
+  {
+    pattern: /(^|[.!?]\s+|\n+)Moreover,\s+/g,
+    variants: {
+      standard: ['What is more, ', 'Just as important, ', 'Beyond that, '],
+      conversational: ['Plus, ', 'Even better, ', 'On top of that, '],
+      academic: ['Equally important, ', 'Further, ', 'Alongside this, '],
+      professional: ['Just as important, ', 'On top of that, ', 'Also, '],
+      creative: ['Better still, ', 'Just as telling, ', 'Beyond that, '],
+    },
+    label: 'Moreover transition',
+  },
+  {
+    pattern: /(^|[.!?]\s+|\n+)Additionally,\s+/g,
+    variants: {
+      standard: ['Also, ', 'Beyond that, ', 'Another piece: '],
+      conversational: ['Also, ', 'On top of that, ', 'Plus, '],
+      academic: ['In addition, ', 'Alongside this, ', 'Also, '],
+      professional: ['Also, ', 'One more note: ', 'Next, '],
+      creative: ['Also, ', 'Then there is this: ', 'Plus, '],
+    },
+    label: 'Additionally transition',
+  },
+  {
+    pattern: /(^|[.!?]\s+|\n+)In conclusion,\s+/g,
+    variants: {
+      standard: ['Put simply, ', 'In the end, ', 'All told, '],
+      conversational: ['Bottom line: ', 'At the end of the day, ', 'All in all, '],
+      academic: ['Taken together, ', 'Ultimately, ', 'In sum, '],
+      professional: ['Bottom line: ', 'Taken together, ', 'Overall, '],
+      creative: ['In the end, ', 'All told, ', 'At bottom, '],
+    },
+    label: 'In-conclusion transition',
+  },
+  {
+    pattern: /(^|[.!?]\s+|\n+)Ultimately,\s+/g,
+    variants: {
+      standard: ['In practice, ', 'In the end, ', 'More than anything, '],
+      conversational: ['At the end of the day, ', 'Honestly, ', 'In the end, '],
+      academic: ['Taken together, ', 'In practice, ', 'On balance, '],
+      professional: ['In practice, ', 'At the end of the day, ', 'Overall, '],
+      creative: ['In the end, ', 'When it counts, ', 'At its core, '],
+    },
+    label: 'Ultimately transition',
+  },
+];
