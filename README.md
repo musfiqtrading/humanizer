@@ -1,6 +1,9 @@
 # Cadence — AI Text Humanizer
 
-Cadence is an editorial AI text humanizer demo built with **Vite + Vanilla JS + Vanilla CSS**, designed for **Cloudflare Pages** deployment and structured for a clean drop-in **Supabase** backend.
+**Live Demo (Cloudflare Pages):** https://humanizer-3f4.pages.dev  
+**GitHub Repository:** https://github.com/musfiqtrading/humanizer
+
+Cadence is an editorial AI text humanizer demo built with **Vite + Vanilla JS + Vanilla CSS**, deployed on **Cloudflare Pages** and structured for a clean drop-in **Supabase** backend.
 
 ## Features
 
