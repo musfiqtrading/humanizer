@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadence — Editorial AI Text Humanizer</title>
+    <meta
+      name="description"
+      content="Turn stiff, repetitive AI drafts into natural human prose. Inspect AI clichés, sculpt sentence cadence, compare word-level diffs, and deploy on Cloudflare Pages with Supabase-ready persistence."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a id="brand-link" class="brand" href="#studio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M3 14C5.5 14 6.2 7 9 7C11.8 7 12.2 18 15 18C17.8 18 18.2 5 21 5"
+                stroke="currentColor"
+                stroke-width="2.1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">Cadence</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a id="nav-studio" href="#studio">Studio</a>
+          <a id="nav-history" href="#history">History</a>
+          <a id="nav-how-it-works" href="#how-it-works">How It Works</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            id="supabase-status-btn"
+            class="status-btn"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="supabase-modal"
+          >
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="supabase-status-label">Supabase: Demo Mode</span>
+          </button>
+
+          <button
+            id="theme-toggle-btn"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            title="Switch light or dark paper theme"
+          >
+            <svg id="theme-icon-sun" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+            </svg>
+            <svg id="theme-icon-moon" class="theme-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3c-.11.53-.17 1.09-.17 1.66A8 8 0 0 0 19.34 12.96c.57 0 1.13-.06 1.66-.17Z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro-section">
+        <div class="container intro-inner">
+          <h1 class="hero-title">
+            Turn stiff AI drafts into <em>natural human prose</em>.
+          </h1>
+          <p class="hero-subtitle">
+            Strip out robotic phrasing, fix uniform sentence rhythm, and review every edit side by side.
+          </p>
+        </div>
+      </section>
+
+      <section id="studio" class="studio-section" aria-label="Humanizer workbench">
+        <div class="container">
+          <div class="control-bar" role="region" aria-label="Tone and rewrite settings">
+            <div class="control-group">
+              <span class="control-label">Tone</span>
+              <div id="mode-selector" class="segmented" role="radiogroup" aria-label="Writing tone">
+                <button id="mode-standard" class="seg-btn active" type="button" data-mode="standard" aria-pressed="true">Standard</button>
+                <button id="mode-conversational" class="seg-btn" type="button" data-mode="conversational" aria-pressed="false">Conversational</button>
+                <button id="mode-academic" class="seg-btn" type="button" data-mode="academic" aria-pressed="false">Academic</button>
+                <button id="mode-professional" class="seg-btn" type="button" data-mode="professional" aria-pressed="false">Professional</button>
+                <button id="mode-creative" class="seg-btn" type="button" data-mode="creative" aria-pressed="false">Creative</button>
+              </div>
+            </div>
+
+            <div class="control-right">
+              <div class="control-group">
+                <span class="control-label">Depth</span>
+                <div id="intensity-selector" class="segmented compact" role="radiogroup" aria-label="Rewrite intensity">
+                  <button id="intensity-light" class="seg-btn" type="button" data-intensity="light" aria-pressed="false">Light</button>
+                  <button id="intensity-balanced" class="seg-btn active" type="button" data-intensity="balanced" aria-pressed="true">Balanced</button>
+                  <button id="intensity-deep" class="seg-btn" type="button" data-intensity="deep" aria-pressed="false">Deep</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Sample</span>
+                <div id="sample-presets" class="sample-pills" role="group" aria-label="Load sample text">
+                  <button id="sample-essay" class="sample-btn" type="button" data-sample="essay">Essay</button>
+                  <button id="sample-marketing" class="sample-btn" type="button" data-sample="marketing">Marketing</button>
+                  <button id="sample-linkedin" class="sample-btn" type="button" data-sample="linkedin">LinkedIn</button>
+                  <button id="sample-email" class="sample-btn" type="button" data-sample="email">Email</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="workbench">
+            <!-- Left Pane: Original Draft -->
+            <article id="original-pane" class="editor-pane">
+              <div class="pane-header">
+                <div class="pane-title-wrap">
+                  <h2 class="pane-title">Original Draft</h2>
+                  <span id="input-score-badge" class="score-pill neutral">Score —</span>
+                  <span id="input-cues-badge" class="cue-pill">0 AI cues</span>
+                </div>
+                <div class="pane-tools">
+                  <button id="inspect-cues-btn" class="tool-btn" type="button" aria-pressed="false">
+                    Inspect cues
+                  </button>
+                  <button id="paste-btn" class="tool-btn" type="button">Paste</button>
+                  <button id="clear-btn" class="tool-btn" type="button">Clear</button>
+                </div>
+              </div>
+
+              <div class="pane-body">
+                <textarea
+                  id="original-textarea"
+                  class="prose-textarea"
+                  placeholder="Paste AI-generated text here, or choose a Sample above to test Cadence right away..."
+                  aria-label="Original text draft"
+                  spellcheck="true"
+                ></textarea>
+                <div
+                  id="cues-inspector-view"
+                  class="prose-inspector hidden"
+                  role="region"
+                  aria-label="Annotated AI cue inspector"
+                ></div>
+              </div>
+
+              <div class="pane-footer">
+                <div id="input-stats" class="stat-line">
+                  <span id="input-words">0 words</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span id="input-chars">0 chars</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span id="input-reading">0 sec read</span>
+                </div>
+                <button id="humanize-btn" class="primary-btn" type="button">
+                  <span>Humanize Text</span>
+                  <kbd class="kbd-hint">⌘↵</kbd>
+                </button>
+              </div>
+            </article>
+
+            <!-- Right Pane: Humanized Prose -->
+            <article id="output-pane" class="editor-pane">
+              <div class="pane-header">
+                <div class="pane-title-wrap">
+                  <h2 class="pane-title">Humanized Prose</h2>
+                  <span id="output-score-badge" class="score-pill neutral">Score —</span>
+                  <span id="score-delta-badge" class="delta-pill hidden">+0 pts</span>
+                </div>
+                <div class="pane-tools">
+                  <div class="view-switch" role="group" aria-label="Output view mode">
+                    <button id="view-clean-btn" class="view-btn active" type="button" aria-pressed="true">Clean</button>
+                    <button id="view-diff-btn" class="view-btn" type="button" aria-pressed="false">Diff</button>
+                  </div>
+                  <button id="regenerate-btn" class="tool-btn" type="button" disabled>Regenerate</button>
+                  <button id="copy-btn" class="tool-btn" type="button" disabled>Copy</button>
+                  <button id="export-btn" class="tool-btn" type="button" disabled>Export .txt</button>
+                </div>
+              </div>
+
+              <div class="pane-body">
+                <div id="output-empty-state" class="empty-state">
+                  <p class="empty-heading">Your humanized draft will appear here.</p>
+                  <p class="empty-copy">
+                    Pick a tone and depth, or click a sample like <strong>Essay</strong> or <strong>Marketing</strong>, then press <strong>Humanize Text</strong>.
+                  </p>
+                </div>
+                <div id="output-prose-view" class="prose-output hidden" tabindex="0" aria-label="Humanized output text"></div>
+                <div id="output-diff-view" class="prose-diff hidden" aria-label="Word-level changes diff"></div>
+              </div>
+
+              <div class="pane-footer">
+                <div id="output-stats" class="stat-line">
+                  <span id="output-words">0 words</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span id="output-reading">0 sec read</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span id="output-tone-tag">Standard · Balanced</span>
+                </div>
+                <span id="engine-mode-caption" class="engine-caption">Local linguistic pass</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Compact Telemetry Strip -->
+          <section id="telemetry-strip" class="telemetry-strip hidden" aria-label="Rewrite analysis telemetry">
+            <div class="telemetry-grid">
+              <div class="telemetry-cell">
+                <span class="telemetry-label">Human Score</span>
+                <strong id="telemetry-score" class="telemetry-value">—</strong>
+                <span id="telemetry-score-sub" class="telemetry-sub">Naturalness index</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-label">Sentence Rhythm</span>
+                <strong id="telemetry-burstiness" class="telemetry-value">—</strong>
+                <span id="telemetry-burstiness-sub" class="telemetry-sub">Cadence variance</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-label">Readability</span>
+                <strong id="telemetry-readability" class="telemetry-value">—</strong>
+                <span id="telemetry-readability-sub" class="telemetry-sub">Flesch-Kincaid grade</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-label">AI Cues Cleared</span>
+                <div class="telemetry-inline">
+                  <strong id="telemetry-cues" class="telemetry-value">—</strong>
+                  <button id="toggle-edits-btn" class="inline-link-btn" type="button" aria-expanded="false">
+                    View swaps
+                  </button>
+                </div>
+                <span id="telemetry-cues-sub" class="telemetry-sub">Phrase &amp; cadence edits</span>
+              </div>
+            </div>
+
+            <div id="edits-drawer" class="edits-drawer hidden" aria-label="Phrase replacements applied">
+              <div id="edits-list" class="edits-list"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- History Section -->
+      <section id="history" class="history-section" aria-label="Recent rewrites history">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Recent Rewrites</h2>
+              <p class="section-sub">
+                Saved locally in Demo Mode via <code class="inline-code">src/lib/supabase.js</code> until you connect Supabase Auth &amp; Postgres.
+              </p>
+            </div>
+            <div class="section-actions">
+              <span id="history-count" class="count-label">0 saved</span>
+              <button id="clear-history-btn" class="tool-btn" type="button" disabled>Clear history</button>
+            </div>
+          </div>
+
+          <div id="history-list" class="history-list">
+            <div id="history-empty" class="history-empty">
+              No rewrites saved yet. Humanize a draft above and it will appear here automatically.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works" class="guide-section" aria-label="How Cadence works">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">How Cadence Works</h2>
+              <p class="section-sub">Transparent linguistic editing built to run fast at the edge.</p>
+            </div>
+          </div>
+
+          <div class="guide-grid">
+            <div class="guide-col">
+              <span class="guide-num">01</span>
+              <h3 class="guide-heading">Detect robotic cadence</h3>
+              <p class="guide-copy">
+                Every draft is scanned for template openers, inflated buzzwords, and flat sentence length variance before a single word changes.
+              </p>
+            </div>
+            <div class="guide-col">
+              <span class="guide-num">02</span>
+              <h3 class="guide-heading">Rewrite for human flow</h3>
+              <p class="guide-copy">
+                Multi-pass phrasing swaps stiff transitions, tunes contractions by audience mode, breaks monotonous clauses, and preserves numbers, quotes, and URLs.
+              </p>
+            </div>
+            <div class="guide-col">
+              <span class="guide-num">03</span>
+              <h3 class="guide-heading">Scale with Supabase &amp; Pages</h3>
+              <p class="guide-copy">
+                Deploy the static studio straight to Cloudflare Pages, then drop in your Supabase URL, anon key, and <code class="inline-code">supabase/schema.sql</code> when ready for user accounts and synced history.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-brand">
+          <strong>Cadence</strong> · Editorial AI Text Humanizer Demo
+        </p>
+        <div class="footer-links">
+          <a id="footer-github-link" href="https://github.com/musfiqtrading/humanizer" target="_blank" rel="noreferrer">
+            GitHub Repository
+          </a>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>Hosted on Cloudflare Pages</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>Supabase-ready schema included</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Supabase Readiness Modal -->
+    <div id="supabase-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="supabase-modal-title">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <span class="modal-eyebrow">Storage &amp; Backend Readiness</span>
+            <h2 id="supabase-modal-title" class="modal-title">Supabase Integration</h2>
+          </div>
+          <button id="close-supabase-modal-btn" class="icon-btn" type="button" aria-label="Close Supabase modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <p id="modal-status-summary" class="modal-desc">
+            Cadence is currently running in <strong>Demo Mode</strong> using browser <code class="inline-code">localStorage</code>. All rewrite history and preferences persist locally without requiring credentials.
+          </p>
+
+          <div class="checklist">
+            <div class="check-row">
+              <span class="check-mark">✓</span>
+              <div>
+                <strong>Database Schema</strong>
+                <p>Ready in <code class="inline-code">supabase/schema.sql</code> (<code class="inline-code">profiles</code> + <code class="inline-code">humanizations</code> with RLS policies).</p>
+              </div>
+            </div>
+            <div class="check-row">
+              <span class="check-mark">✓</span>
+              <div>
+                <strong>Persistence Adapter</strong>
+                <p>Clean async wrapper in <code class="inline-code">src/lib/supabase.js</code> ready for <code class="inline-code">@supabase/supabase-js</code>.</p>
+              </div>
+            </div>
+            <div class="check-row">
+              <span class="check-mark">✓</span>
+              <div>
+                <strong>Environment Config</strong>
+                <p>Set <code class="inline-code">VITE_SUPABASE_URL</code> and <code class="inline-code">VITE_SUPABASE_ANON_KEY</code> in <code class="inline-code">.env</code> and Cloudflare Pages.</p>
+              </div>
+            </div>
+          </div>
+
+          <pre class="schema-preview"><code>create table public.humanizations (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  mode text not null,
+  intensity text not null,
+  original_text text not null,
+  humanized_text text not null,
+  original_score integer not null,
+  humanized_score integer not null
+);</code></pre>
+        </div>
+
+        <div class="modal-footer">
+          <button id="copy-env-btn" class="tool-btn" type="button">Copy .env template</button>
+          <button id="done-supabase-modal-btn" class="primary-btn" type="button">Got it</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

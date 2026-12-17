@@ -1,0 +1,15 @@
+{
+  "name": "cadence-humanizer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cadence — Editorial AI Text Humanizer demo built for Cloudflare Pages and ready for Supabase integration.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
